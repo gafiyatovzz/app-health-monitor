@@ -1,0 +1,7 @@
+{
+  "name": "app-health-monitor",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Zakir Gafiiatov (@gafiyatovzz)",
+  "license": "MIT"
+}
