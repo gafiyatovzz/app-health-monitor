@@ -1,0 +1,17 @@
+[
+    {
+      "name": "Local API",
+      "url": "http://localhost:3000/api",
+      "method": "GET"
+    },
+    {
+      "name": "Local Website",
+      "url": "http://localhost:3000/",
+      "method": "GET"
+    },
+    {
+      "name": "Local Auth Service",
+      "url": "http://localhost:3000/auth",
+      "method": "POST"
+    }
+  ]

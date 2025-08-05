@@ -3,5 +3,16 @@
   "version": "1.0.0",
   "main": "index.js",
   "author": "Zakir Gafiiatov (@gafiyatovzz)",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "fs": "^0.0.1-security",
+    "http": "^0.0.1-security"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node __test__/index.js",
+    "start:test": "yarn start && yarn test"
+  }
 }
