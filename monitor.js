@@ -58,6 +58,7 @@ export async function checkService(serviceName) {
 
   let isUp = false;
   let errorMessage = '';
+  let isServerError = false; // Флаг для определения серверной ошибки (5xx)
 
   try {
     await axios({
@@ -69,6 +70,11 @@ export async function checkService(serviceName) {
     isUp = true;
   } catch (error) {
     errorMessage = error.message;
+    
+    // Проверяем, является ли ошибка серверной (5xx)
+    if (error.response && error.response.status >= 500 && error.response.status < 600) {
+      isServerError = true;
+    }
   }
 
   if (state.status === 'up') {
@@ -77,7 +83,8 @@ export async function checkService(serviceName) {
     state.totalDowntime += timeSinceLastCheck;
   }
 
-  if (!isUp && state.status !== 'down') {
+  // Отправляем уведомление о падении только при серверных ошибках (5xx)
+  if (!isUp && isServerError && state.status !== 'down') {
     state.status = 'down';
     state.lastDownTime = now;
     
@@ -89,6 +96,9 @@ export async function checkService(serviceName) {
       timestamp: new Date(now).toISOString(),
     };
     await notifyDiscord(embed);
+  } else if (!isUp && !isServerError) {
+    // Для не-серверных ошибок только логируем, но не меняем статус на 'down'
+    console.log(`[WARNING] Сервис ${serviceName} недоступен (не серверная ошибка). Причина: ${errorMessage}`);
   }
 
   if (isUp && state.status === 'down') {
